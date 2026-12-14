@@ -112,6 +112,10 @@ class BusinessDocumentImport(models.AbstractModel):
                         chatter_msg,
                         raise_exception,
                     )
+                else:
+                    # The SIREN is the mandatory identifier of the customer: once
+                    # it matches, a wrong VAT number must not block the import
+                    raise_exception = False
             elif (
                 company.country_id
                 and company.country_id.code
